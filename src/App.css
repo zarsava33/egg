@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* Global game styles */
+body {
+  font-family: 'Nunito', sans-serif;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+/* Animations */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255,184,0,0.4); }
+  50% { box-shadow: 0 0 25px rgba(255,184,0,0.8); }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-50px); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes sparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes income-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); color: #4CAF50; }
+}
+
+.animate-bob {
+  animation: bob 2s ease-in-out infinite;
+}
+
+.animate-wobble {
+  animation: wobble 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-float-up {
+  animation: float-up 900ms ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-shake {
+  animation: shake 300ms ease-in-out;
+}
+
+.animate-income-pulse {
+  animation: income-pulse 200ms ease-out;
+}
+
+/* Egg shapes */
+.egg-shape {
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D7CCC8;
+  border-radius: 4px;
+}
+
+/* Button press */
+.btn-press:active {
+  transform: scale(0.95);
+  transition: transform 50ms;
+}
+
+/* Rarity glow effects */
+.glow-common { box-shadow: 0 0 8px rgba(158,158,158,0.3); }
+.glow-uncommon { box-shadow: 0 0 8px rgba(76,175,80,0.3); }
+.glow-rare { box-shadow: 0 0 8px rgba(33,150,243,0.3); }
+.glow-epic { box-shadow: 0 0 8px rgba(156,39,176,0.3); }
+.glow-legendary { box-shadow: 0 0 10px rgba(255,152,0,0.4); }
+.glow-mythic { box-shadow: 0 0 12px rgba(244,67,54,0.4); }
+
+/* Income float text */
+.income-float {
+  position: absolute;
+  pointer-events: none;
+  font-weight: 700;
+  font-size: 12px;
+  color: #FFB800;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  animation: float-up 900ms ease-out forwards;
+}
